@@ -1,0 +1,22 @@
+import { Router } from 'express';
+import { SessionController } from '../controllers/session-controller';
+import { VerseController } from '../controllers/verse-controller';
+import { SuggestionController } from '../controllers/suggestion-controller';
+import { validationMiddleware } from '../middleware/validation';
+
+const router = Router();
+const sessionController = new SessionController();
+const verseController = new VerseController();
+const suggestionController = new SuggestionController();
+
+// Session routes
+router.post('/', validationMiddleware, sessionController.createSession);
+router.get('/:id', validationMiddleware, sessionController.getSession);
+router.put('/:id', validationMiddleware, sessionController.updateSession);
+router.delete('/:id', validationMiddleware, sessionController.deleteSession);
+router.get('/', validationMiddleware, sessionController.listSessions);
+
+// Verse routes nested under sessions
+router.post('/:id/verses', validationMiddleware, verseController.createVerse);
+
+export default router;

@@ -1,0 +1,23 @@
+import { Router } from 'express';
+import { VerseController } from '../controllers/verse-controller';
+import { SuggestionController } from '../controllers/suggestion-controller';
+import { validationMiddleware } from '../middleware/validation';
+
+const router = Router();
+const verseController = new VerseController();
+const suggestionController = new SuggestionController();
+
+// Verse routes
+router.get('/:id', validationMiddleware, verseController.getVerse);
+router.put('/:id', validationMiddleware, verseController.updateVerse);
+router.delete('/:id', validationMiddleware, verseController.deleteVerse);
+
+// Suggestion routes nested under verses
+router.post('/:id/suggestions', validationMiddleware, suggestionController.generateSuggestions);
+router.get('/:id/suggestions', validationMiddleware, suggestionController.getSuggestions);
+
+export default router;
+
+// === REFINEMENT APPLIED ===
+
+```typescript

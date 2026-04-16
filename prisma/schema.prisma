@@ -1,0 +1,47 @@
+generator client {
+  provider = "prisma-client-js"
+}
+
+datasource db {
+  provider = "postgresql"
+  url      = env("DATABASE_URL")
+}
+
+model LyricSession {
+  id          String   @id @default(uuid())
+  title       String   @db.VarChar(255)
+  description String?  @db.VarChar(1000)
+  createdAt   DateTime @default(now())
+  updatedAt   DateTime @updatedAt
+  verses      Verse[]
+
+  @@map("lyric_sessions")
+}
+
+model Verse {
+  id          String        @id @default(uuid())
+  sessionId   String
+  title       String?       @db.VarChar(100)
+  lines       Json
+  position    Int
+  createdAt   DateTime      @default(now())
+  updatedAt   DateTime      @updatedAt
+  session     LyricSession  @relation(fields: [sessionId], references: [id], onDelete: Cascade)
+  suggestions AISuggestion[]
+
+  @@map("verses")
+}
+
+model AISuggestion {
+  id               String   @id @default(uuid())
+  verseId          String
+  targetLineNumber Int
+  suggestions      Json
+  parameters       Json
+  generatedAt      DateTime @default(now())
+  verse            Verse    @relation(fields: [verseId], references: [id], onDelete: Cascade)
+
+  @@map("ai_suggestions")
+}
+
+```typescript
